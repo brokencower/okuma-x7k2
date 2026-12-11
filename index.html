@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -17,12 +19,6 @@
   .kutu { max-width: 700px; margin: 0 auto; }
   h1 { font-size: 28px; margin: 0 0 6px 0; }
   p.alt { color: #666; margin: 0 0 24px 0; }
-  h2 {
-    font-size: 20px;
-    margin: 28px 0 8px 0;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #d8d2c4;
-  }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin: 0 0 10px 0; }
   li a {
@@ -44,16 +40,15 @@
   <h1>Okuma Listem</h1>
   <p class="alt">Dosyaya dokun, açılır. Kaydetmek için PDF'in üstünde "Books'ta Aç" seçeneğini kullan.</p>
 
-  <h2>Okumalar</h2>
   <ul>
-    <!-- Yeni dosya eklemek için aşağıdaki <li>...</li> bloğunu kopyalayıp yapıştır.
-         href kısmına dosya adını yaz. Türkçe karakter/boşluk varsa %-kodlu yaz
-         ya da dosya adını sade yap (ör. makale-1.pdf). -->
+    {% assign pdfler = site.static_files | where: "extname", ".pdf" | sort: "name" %}
+    {% for dosya in pdfler %}
     <li>
-      <a href="T%C3%BCrkiye%27de%20%C3%87a%C4%9Fda%C5%9F%20D%C3%BC%C5%9F%C3%BCnce%20Tarihi.pdf">Türkiye'de Çağdaş Düşünce Tarihi
+      <a href="{{ dosya.path | uri_escape | relative_url }}">{{ dosya.basename }}
         <span>PDF</span>
       </a>
     </li>
+    {% endfor %}
   </ul>
 
 </div>
