@@ -6,39 +6,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Okuma Listem</title>
+<title>Kitaplarım</title>
 <style>
+  html {
+    min-height: 100%;
+    background-color: #1c130d;
+    background-image: -webkit-linear-gradient(top, rgba(20,12,8,0.55), rgba(20,12,8,0.80)), url("arkaplan.jpg");
+    background-image: linear-gradient(to bottom, rgba(20,12,8,0.55), rgba(20,12,8,0.80)), url("arkaplan.jpg");
+    -webkit-background-size: cover;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
   body {
     font-family: Georgia, "Times New Roman", serif;
-    background: #faf8f3;
-    color: #222;
+    background: transparent;
+    color: #f3e9d8;
     margin: 0;
-    padding: 20px;
+    padding: 28px 20px 40px 20px;
     line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
   }
   .kutu { max-width: 700px; margin: 0 auto; }
-  h1 { font-size: 28px; margin: 0 0 6px 0; }
-  p.alt { color: #666; margin: 0 0 24px 0; }
+  h1 {
+    font-size: 36px;
+    margin: 0 0 6px 0;
+    text-align: center;
+    color: #f7ecd6;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+  .cizgi {
+    width: 70px;
+    height: 3px;
+    margin: 10px auto 14px auto;
+    background: #c9a46a;
+    border-radius: 2px;
+  }
+  p.alt {
+    color: #e0d2b8;
+    margin: 0 0 28px 0;
+    text-align: center;
+    font-size: 15px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { margin: 0 0 10px 0; }
+  li { margin: 0 0 12px 0; }
   li a {
     display: block;
-    padding: 14px 16px;
-    background: #fff;
-    border: 1px solid #d8d2c4;
-    border-radius: 8px;
-    color: #1a4d8f;
+    padding: 16px 18px;
+    background: #f7efe0;
+    border-left: 6px solid #a8472f;
+    border-radius: 6px;
+    color: #3a2418;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 19px;
+    -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
   }
-  li a span { display: block; color: #777; font-size: 14px; margin-top: 2px; }
+  li a span { display: block; color: #8a7358; font-size: 13px; margin-top: 3px; letter-spacing: 1px; }
 </style>
 </head>
 <body>
 <div class="kutu">
 
-  <h1>Okuma Listem</h1>
-  <p class="alt">Dosyaya dokun, açılır. Kaydetmek için PDF'in üstünde "Books'ta Aç" seçeneğini kullan.</p>
+  <h1>Kitaplarım</h1>
+  <div class="cizgi"></div>
+  <p class="alt"><em>“Çocukken fakirdim. İki kuruş elime geçince bunun bir kuruşunu kitaba verirdim. Eğer böyle olmasaydım, bu yaptıklarımın hiçbirini yapamazdım.”</em><br>— Mustafa Kemal Atatürk</p>
 
   <ul>
     {% assign pdfler = site.static_files | where: "extname", ".pdf" | sort: "name" %}
