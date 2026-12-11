@@ -44,12 +44,16 @@
     border-radius: 2px;
   }
   p.alt {
-    color: #e0d2b8;
-    margin: 0 0 28px 0;
+    color: #f3e8d0;
+    margin: 0 auto 28px auto;
+    max-width: 560px;
     text-align: center;
-    font-size: 15px;
+    font-size: 18px;
+    line-height: 1.55;
+    font-weight: bold;
     text-shadow: 0 1px 5px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.7);
   }
+  p.alt .imza { display: block; margin-top: 8px; color: #d9b97c; font-size: 16px; font-style: normal; }
   ul { list-style: none; margin: 0 auto; padding: 0; max-width: 380px; }
   li { margin: 0 0 8px 0; }
   li a {
@@ -74,7 +78,7 @@
 
   <h1>Kitaplarım</h1>
   <div class="cizgi"></div>
-  <p class="alt"><em>“Çocukken fakirdim. İki kuruş elime geçince bunun bir kuruşunu kitaba verirdim. Eğer böyle olmasaydım, bu yaptıklarımın hiçbirini yapamazdım.”</em><br>— Mustafa Kemal Atatürk</p>
+  <p class="alt"><em>“Çocukken fakirdim. İki kuruş elime geçince bunun bir kuruşunu kitaba verirdim. Eğer böyle olmasaydım, bu yaptıklarımın hiçbirini yapamazdım.”</em><br><span class="imza">— Mustafa Kemal Atatürk</span></p>
 
   <ul>
     {% assign pdfler = site.static_files | where: "extname", ".pdf" | sort: "name" %}
